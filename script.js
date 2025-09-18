@@ -197,7 +197,13 @@ class DriverManagementSystem {
 
         // Bulk actions
         const bulkDelete = document.getElementById('bulkDelete');
-        if (bulkDelete) bulkDelete.addEventListener('click', (e) => { e.preventDefault(); this.bulkDeleteSelected(); });
+        if (bulkDelete) bulkDelete.addEventListener('click', (e) => { e.preventDefault(); this.openDeleteConfirmModal(); });
+        const closeDeleteConfirm = document.getElementById('closeDeleteConfirm');
+        if (closeDeleteConfirm) closeDeleteConfirm.addEventListener('click', () => this.closeDeleteConfirmModal());
+        const cancelBulkDelete = document.getElementById('cancelBulkDelete');
+        if (cancelBulkDelete) cancelBulkDelete.addEventListener('click', () => this.closeDeleteConfirmModal());
+        const confirmBulkDelete = document.getElementById('confirmBulkDelete');
+        if (confirmBulkDelete) confirmBulkDelete.addEventListener('click', () => { this.closeDeleteConfirmModal(); this.bulkDeleteSelected(); });
         const bulkPreview = document.getElementById('bulkPreview');
         if (bulkPreview) bulkPreview.addEventListener('click', (e) => { e.preventDefault(); this.openSelectedInfoModal(); });
         const closeSelInfo = document.getElementById('closeSelectedInfo');
@@ -544,9 +550,6 @@ class DriverManagementSystem {
                         <div class="action-buttons">
                             <button class="action-btn btn-edit" title="تعديل">
                                 <i data-lucide="edit-2"></i>
-                            </button>
-                            <button class="action-btn delete btn-delete" title="حذف">
-                                <i data-lucide="trash-2"></i>
                             </button>
                         </div>
                     </td>
@@ -930,12 +933,28 @@ class DriverManagementSystem {
     }
 
     // Bulk delete
-    bulkDeleteSelected() {
+    openDeleteConfirmModal() {
         if (this.selectedDriverIds.size === 0) {
             this.showToast('لا يوجد سائقون محددون', 'warning');
             return;
         }
-        if (!confirm('هل أنت متأكد من حذف السائقين المحددين؟')) return;
+        const modal = document.getElementById('deleteConfirmModal');
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            this.initializeIcons();
+        }
+    }
+
+    closeDeleteConfirmModal() {
+        const modal = document.getElementById('deleteConfirmModal');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    bulkDeleteSelected() {
         this.drivers = this.drivers.filter(d => !this.selectedDriverIds.has(d.id));
         this.selectedDriverIds.clear();
         this.saveData();

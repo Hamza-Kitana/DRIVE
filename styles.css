@@ -967,6 +967,14 @@ input[type="checkbox"].select-driver:checked::before {
     padding: 1.5rem;
 }
 
+/* Delete confirm modal tweaks */
+#deleteConfirmModal .modal-content {
+    max-width: 420px;
+}
+#deleteConfirmModal .modal-body p {
+    margin-bottom: 1rem;
+}
+
 /* Forms */
 .form-group {
     margin-bottom: 1.5rem;

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Edit2, Trash2 } from "lucide-react";
+import { Edit2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export interface Driver {
@@ -170,14 +170,6 @@ const DriverTable = ({ drivers, onEditDriver, onDeleteDriver, tonPrice }: Driver
                       className="hover:bg-dashboard-primary hover:text-white transition-colors"
                     >
                       <Edit2 className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => onDeleteDriver(driver.id)}
-                      className="hover:bg-dashboard-danger hover:text-white transition-colors"
-                    >
-                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </TableCell>

@@ -529,6 +529,31 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="toast-container"></div>
 
+    <!-- Delete Confirm Modal -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i data-lucide="trash-2"></i> تأكيد الحذف</h2>
+                <button class="close-btn" id="closeDeleteConfirm">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-center">هل أنت متأكد من حذف السائقين المحددين؟ لا يمكن التراجع عن هذه العملية.</p>
+                <div class="form-actions" style="justify-content:center;">
+                    <button id="confirmBulkDelete" class="btn-primary">
+                        <i data-lucide="check"></i>
+                        تأكيد الحذف
+                    </button>
+                    <button id="cancelBulkDelete" class="btn-secondary">
+                        <i data-lucide="x"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript -->
     <script src="script.js"></script>
   </body>
