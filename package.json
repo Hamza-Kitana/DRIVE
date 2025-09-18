@@ -1,0 +1,31 @@
+{
+  "name": "driver-management-system",
+  "version": "1.0.0",
+  "description": "نظام إدارة السائقين - لوحة التحكم",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "driver-management",
+    "dashboard",
+    "arabic",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "نظام إدارة السائقين",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/driver-management-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/driver-management-system/issues"
+  },
+  "homepage": "https://github.com/your-username/driver-management-system#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}

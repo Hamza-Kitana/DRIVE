@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة السائقين - لوحة التحكم</title>
+    <meta name="description" content="نظام متكامل لإدارة ومتابعة أداء السائقين والعمليات المالية مع إحصائيات تفاعلية ولوحة تحكم احترافية">
+    <meta name="author" content="نظام إدارة السائقين">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+  </head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>نظام إدارة السائقين</h1>
+            </div>
+            <div class="nav-controls">
+                <button id="themeToggle" class="nav-btn" title="تبديل الوضع المظلم">
+                    <i data-lucide="moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <div class="container">
+                <!-- Header -->
+                <div class="page-header">
+                    <h1 class="page-title">لوحة تحكم إدارة السائقين</h1>
+                    <p class="page-description">نظام متكامل لإدارة ومتابعة أداء السائقين والعمليات المالية</p>
+                </div>
+
+                <!-- Main CTA Button -->
+                <div class="cta-section">
+                    <button id="openDriversSystem" class="cta-button">
+                        <i data-lucide="users"></i>
+                        <span>انتقل إلى نظام إدارة السائقين</span>
+                    </button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>إجمالي السائقين</h3>
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalDrivers">125</div>
+                            <p class="stat-change">+12% من الشهر الماضي</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>إجمالي الوزن</h3>
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalWeight">2,450.5 طن</div>
+                            <p class="stat-change">+8% من الشهر الماضي</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>إجمالي الإيرادات</h3>
+                            <i data-lucide="dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalRevenue">485,000 دينار</div>
+                            <p class="stat-change">+15% من الشهر الماضي</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>السلف المدفوعة</h3>
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalAdvances">125,000 دينار</div>
+                            <p class="stat-change">+5% من الشهر الماضي</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>الصافي</h3>
+                            <i data-lucide="bar-chart-3"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="netTotal">360,000 دينار</div>
+                            <p class="stat-change">+18% من الشهر الماضي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i data-lucide="trending-up"></i> الإيرادات الشهرية</h3>
+                            <p>تطور الإيرادات خلال الأشهر الستة الماضية</p>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i data-lucide="bar-chart-3"></i> الأوزان الشهرية</h3>
+                            <p>إجمالي الأوزان المحملة شهرياً (بالطن)</p>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section -->
+                <div class="bottom-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i data-lucide="pie-chart"></i> توزيع الأموال</h3>
+                            <p>نسبة الصافي مقابل السلف المدفوعة</p>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="recent-card">
+                        <div class="chart-header">
+                            <h3><i data-lucide="calendar"></i> أحدث العمليات</h3>
+                            <p>السائقين الذين قاموا بعمليات حديثة</p>
+                            <button class="export-btn">
+                                <i data-lucide="download"></i>
+                                تصدير
+                            </button>
+                        </div>
+                        <div class="recent-content" id="recentDrivers">
+                            <!-- Recent drivers will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drivers Management Page -->
+        <div id="driversPage" class="page">
+            <div class="container">
+                <!-- Header -->
+                <div class="page-header">
+                    <div class="header-content">
+                        <button id="backToDashboard" class="back-btn">
+                            <i data-lucide="arrow-left"></i>
+                            <span>العودة للوحة التحكم</span>
+                        </button>
+                        <div class="header-text">
+                            <h1>نظام إدارة السائقين</h1>
+                            <p>إدارة شاملة لحسابات السائقين والعمليات المالية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-grid">
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3><i data-lucide="file-text"></i> تقرير شركة</h3>
+                        </div>
+                        <div class="control-content">
+                            <button id="openCompanyReport" class="export-data-btn">
+                                <i data-lucide="eye"></i>
+                                فتح نافذة تقرير الشركة
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3><i data-lucide="mail"></i> تقرير اليوم بالبريد</h3>
+                        </div>
+                        <div class="control-content">
+                            <button id="sendTodayEmail" class="export-data-btn">
+                                <i data-lucide="send"></i>
+                                إرسال تقرير اليوم إلى البريد
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div class="control-header" style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;">
+                            <h3 style="margin:0;"><i data-lucide="settings"></i> إعدادات السعر</h3>
+                            <span class="badge-ton">12</span>
+                        </div>
+                        <div class="control-content">
+                            <label>سعر الطن (دينار):</label>
+                            <div class="price-input-group">
+                                <input type="number" value="12" disabled>
+                                <span>دينار</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3><i data-lucide="user-plus"></i> إضافة سائق</h3>
+                        </div>
+                        <div class="control-content">
+                            <button id="addDriverBtn" class="add-driver-btn">
+                                <i data-lucide="user-plus"></i>
+                                <span>إضافة سائق جديد</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label>بحث باسم السائق:</label>
+                        <input type="text" id="nameFilter" placeholder="اسم السائق">
+                    </div>
+                    <div class="filter-group">
+                        <label>رقم السيارة:</label>
+                        <input type="text" id="carNumberFilter" placeholder="مثلاً 1234">
+                    </div>
+                    <div class="filter-group">
+                        <label>الوزن:</label>
+                        <input type="number" id="weightFilter" placeholder="مثلاً 20">
+                    </div>
+                    <div class="filter-group">
+                        <label>التاريخ:</label>
+                        <input type="date" id="dateFilter">
+                    </div>
+                    <div class="filter-group">
+                        <label>الحالة:</label>
+                        <select id="statusFilter">
+                            <option value="all">الكل</option>
+                            <option value="paid">مدفوع</option>
+                            <option value="unpaid">غير مدفوع</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Drivers Table -->
+                <div class="table-container">
+                    <div class="form-actions" style="justify-content:flex-start; padding: 0.5rem 0.75rem; gap:0.5rem;">
+                        <button id="bulkDelete" class="btn-secondary"><i data-lucide="trash-2"></i> حذف المحدد</button>
+                        <button id="bulkPreview" class="btn-secondary"><i data-lucide="eye"></i> عرض المعلومات</button>
+                        <button id="bulkPrint" class="btn-secondary"><i data-lucide="printer"></i> طباعة المحدد</button>
+                    </div>
+                    <table class="drivers-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>الوقت</th>
+                                <th>اسم السائق</th>
+                                <th>رقم الهاتف</th>
+                                <th>رمز السيارة</th>
+                                <th>رقم السيارة</th>
+                                <th>الوزن (طن)</th>
+                                <th>الأجرة</th>
+                                <th>السلفة</th>
+                                <th>الصافي</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driversTableBody">
+                            <!-- Drivers will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Totals Table -->
+                <div class="totals-container">
+                    <table class="totals-table">
+                        <thead>
+                            <tr>
+                                <th>مجموع الوزن</th>
+                                <th>مجموع المبالغ</th>
+                                <th>مجموع السلف</th>
+                                <th>مجموع الصافي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="totalWeightSum">0.00 طن</td>
+                                <td id="totalAmountSum">0 دينار</td>
+                                <td id="totalAdvanceSum">0 دينار</td>
+                                <td id="totalNetSum">0 دينار</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Driver Modal -->
+    <div id="addDriverModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i data-lucide="user-plus"></i> إضافة سائق جديد</h2>
+                <button class="close-btn" id="closeAddModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addDriverForm">
+                    <div class="form-group">
+                        <label for="driverName">اسم السائق <span class="required">*</span></label>
+                        <input type="text" id="driverName" placeholder="أدخل اسم السائق" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="driverPhone">رقم الهاتف</label>
+                        <input type="tel" id="driverPhone" placeholder="أدخل رقم الهاتف">
+                    </div>
+                    <div class="form-group">
+                        <label for="carCode">رمز السيارة (رقمين)</label>
+                        <input type="text" id="carCode" maxlength="2" inputmode="numeric" pattern="\d{2}" placeholder="مثلاً 05">
+                    </div>
+                    <div class="form-group">
+                        <label for="carNumber">رقم السيارة (رقم 2)</label>
+                        <input type="text" id="carNumber" placeholder="مثلاً 1234">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">الوزن (طن) <span class="required">*</span></label>
+                        <input type="number" id="weight" placeholder="أدخل الوزن بالطن" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="advance">السلفة (دينار)</label>
+                        <input type="number" id="advance" placeholder="أدخل مبلغ السلفة" min="0" step="0.01" value="0">
+                    </div>
+                    <div id="addError" class="error-message"></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i data-lucide="user-plus"></i>
+                            إضافة السائق
+                        </button>
+                        <button type="button" class="btn-secondary" id="cancelAdd">
+                            <i data-lucide="x"></i>
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Driver Modal -->
+    <div id="editDriverModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i data-lucide="edit-2"></i> تعديل بيانات السائق</h2>
+                <button class="close-btn" id="closeEditModal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editDriverForm">
+                    <input type="hidden" id="editDriverId">
+                    <div class="form-group">
+                        <label for="editDriverName">اسم السائق <span class="required">*</span></label>
+                        <input type="text" id="editDriverName" placeholder="أدخل اسم السائق" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDriverPhone">رقم الهاتف</label>
+                        <input type="tel" id="editDriverPhone" placeholder="أدخل رقم الهاتف">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCarCode">رمز السيارة (رقمين)</label>
+                        <input type="text" id="editCarCode" maxlength="2" inputmode="numeric" pattern="\d{2}" placeholder="مثلاً 05">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCarNumber">رقم السيارة (رقم 2)</label>
+                        <input type="text" id="editCarNumber" placeholder="مثلاً 1234">
+                    </div>
+                    <div class="form-group">
+                        <label for="editWeight">الوزن (طن) <span class="required">*</span></label>
+                        <input type="number" id="editWeight" placeholder="أدخل الوزن بالطن" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAdvance">السلفة (دينار)</label>
+                        <input type="number" id="editAdvance" class="bg-advance-highlight" placeholder="أدخل مبلغ السلفة" min="0" step="0.01">
+                    </div>
+                    <div id="editError" class="error-message"></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i data-lucide="save"></i>
+                            حفظ التعديلات
+                        </button>
+                        <button type="button" class="btn-secondary" id="cancelEdit">
+                            <i data-lucide="x"></i>
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Report Modal -->
+    <div id="companyReportModal" class="modal">
+        <div class="modal-content" style="max-width:900px;">
+            <div class="modal-header">
+                <h2><i data-lucide="file-text"></i> تقرير الشركة - اختيار السائقين</h2>
+                <button class="close-btn" id="closeCompanyReport">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label>الاسم:</label>
+                        <input type="text" id="crName" placeholder="ابحث بالاسم">
+                    </div>
+                    <div class="filter-group">
+                        <label>رقم السيارة:</label>
+                        <input type="text" id="crCarNumber" placeholder="ابحث برقم السيارة">
+                    </div>
+                    <div class="filter-group">
+                        <label>الوزن:</label>
+                        <input type="number" id="crWeight" placeholder="ابحث بالوزن">
+                    </div>
+                </div>
+
+                <div class="table-container" style="max-height:400px;overflow:auto;">
+                    <table class="drivers-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>الوقت</th>
+                                <th>اسم السائق</th>
+                                <th>رقم الهاتف</th>
+                                <th>رمز السيارة</th>
+                                <th>رقم السيارة</th>
+                                <th>الوزن (طن)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="companyReportTbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-group" style="margin-top:1rem;">
+                    <label>السائقون المحددون:</label>
+                    <div id="crSelectedNames" class="chips"></div>
+                </div>
+
+                <div class="form-group" style="margin-top:1rem;">
+                    <label for="companyNameModal">اسم الشركة</label>
+                    <input type="text" id="companyNameModal" placeholder="أدخل اسم الشركة">
+                </div>
+                <div class="form-actions">
+                    <button id="printCompanyReport" class="btn-primary">
+                        <i data-lucide="printer"></i>
+                        طباعة التقرير
+                    </button>
+                    <button type="button" class="btn-secondary" id="cancelCompanyReport">
+                        <i data-lucide="x"></i>
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selected Drivers Info Modal -->
+    <div id="selectedInfoModal" class="modal">
+        <div class="modal-content" style="max-width:900px;">
+            <div class="modal-header">
+                <h2><i data-lucide="info"></i> معلومات السائقين المحددين</h2>
+                <button class="close-btn" id="closeSelectedInfo">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container" style="max-height:400px;overflow:auto;">
+                    <table class="drivers-table">
+                        <thead>
+                            <tr>
+                                <th>اسم السائق</th>
+                                <th>رقم الهاتف</th>
+                                <th>رمز السيارة</th>
+                                <th>رقم السيارة</th>
+                                <th>الوزن (طن)</th>
+                                <th>الأجرة</th>
+                                <th>السلفة</th>
+                                <th>الصافي</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="selectedInfoTbody"></tbody>
+                    </table>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelSelectedInfo">
+                        <i data-lucide="x"></i>
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

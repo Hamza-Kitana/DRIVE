@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 245 35% 98%;
+    --foreground: 210 12% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 12% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 12% 16%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 217 30% 18%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 217 30% 18%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Dashboard Colors */
+    --dashboard-primary: 217 91% 60%;
+    --dashboard-secondary: 142 71% 45%;
+    --dashboard-accent: 45 100% 51%;
+    --dashboard-warning: 25 95% 53%;
+    --dashboard-success: 142 71% 45%;
+    --dashboard-danger: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(230 89% 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(142 71% 45%) 0%, hsl(158 64% 52%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 51%) 0%, hsl(38 92% 50%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(220 14% 96%) 100%);
+    --gradient-background: linear-gradient(135deg, hsl(245 35% 98%) 0%, hsl(240 15% 95%) 50%, hsl(220 14% 96%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px hsl(220 14% 96% / 0.1), 0 2px 4px -1px hsl(220 14% 96% / 0.06);
+    --shadow-medium: 0 10px 15px -3px hsl(220 14% 96% / 0.1), 0 4px 6px -2px hsl(220 14% 96% / 0.05);
+    --shadow-large: 0 25px 50px -12px hsl(220 14% 96% / 0.25);
+    --shadow-glow: 0 0 40px hsl(var(--dashboard-primary) / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 14% 10%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 14% 12%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 14% 12%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 12% 16%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 220 12% 18%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Dashboard Colors Dark Mode - slightly desaturated */
+    --dashboard-primary: 217 91% 60%;
+    --dashboard-secondary: 142 50% 45%;
+    --dashboard-accent: 45 90% 50%;
+    --dashboard-warning: 25 90% 50%;
+    --dashboard-success: 142 50% 45%;
+    --dashboard-danger: 0 84% 58%;
+
+    /* Gradients Dark Mode */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(230 70% 60%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(142 50% 45%) 0%, hsl(158 45% 48%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 90% 50%) 0%, hsl(38 85% 48%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(220 14% 12%) 0%, hsl(220 12% 16%) 100%);
+    --gradient-background: linear-gradient(135deg, hsl(220 14% 10%) 0%, hsl(220 12% 12%) 50%, hsl(220 12% 16%) 100%);
+
+    /* Shadows Dark Mode */
+    --shadow-soft: 0 6px 12px -2px hsl(0 0% 0% / 0.35), 0 3px 6px -2px hsl(0 0% 0% / 0.25);
+    --shadow-medium: 0 12px 20px -3px hsl(0 0% 0% / 0.4), 0 6px 10px -3px hsl(0 0% 0% / 0.3);
+    --shadow-large: 0 30px 60px -15px hsl(0 0% 0% / 0.55);
+    --shadow-glow: 0 0 40px hsl(var(--dashboard-primary) / 0.2);
+
+    --border: 220 10% 22%;
+    --input: 220 10% 22%;
+    --ring: 217 91% 60%;
+    --sidebar-background: 220 12% 11%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 18%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 10% 22%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-background via-secondary/20 to-accent/10 text-foreground;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* Custom animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease-in-out infinite;
+  }
+}
